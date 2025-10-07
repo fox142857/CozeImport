@@ -39,11 +39,27 @@ CozelImport/
 
 **Windows**
 
-```bash
-python -m venv .venv
-.\.venv\Scripts\activate
-```
+> 💡 PowerShell 与 CMD 的激活命令不同，请根据你使用的终端选择。
 
+- **PowerShell（VS Code 默认终端）**  
+  ```powershell
+  python -m venv .venv
+  & .\.venv\Scripts\Activate.ps1
+  ```
+  
+  如果出现提示“已禁用在此系统上运行脚本”，执行：
+  ```powershell
+  Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+  ```
+  
+  然后重新激活。
+
+- **CMD（命令提示符）**
+  ```cmd
+  python -m venv .venv
+  .\.venv\Scripts\activate.bat
+  ```
+  
 **macOS / Linux**
 
 ```bash
@@ -72,7 +88,10 @@ python src/main/coze_bulk_import_gui.py
 
 ### 在 GUI 中操作
 
-1. **资源库 URL**：可输入你的 Coze “资源库/库”页面地址（也可以留空，稍后手动导航）。
+1. **资源库 URL**：可输入你的 Coze “资源库”页面地址（也可以留空，稍后手动导航）。
+
+![网址示例](https://i.postimg.cc/3rv8bmnK/327e74679653ddd8563399718b7f6a9d.png)
+
 2. **复用已登录浏览器（推荐）**：
 
    * 勾选“复用已登录浏览器”。
@@ -81,6 +100,9 @@ python src/main/coze_bulk_import_gui.py
      * Windows 常见：`C:\Users\<你的用户名>\AppData\Local\Google\Chrome\User Data`
      * macOS：`~/Library/Application Support/Google/Chrome`
      * Linux：`~/.config/google-chrome`
+
+     💡 **首次使用建议**：为了避免影响你平时的浏览器数据，推荐第一次使用时选择一个**全新的空目录**（例如 `C:\CozeChromeProfile` 或 `~/CozeChromeProfile`），作为本应用专用的浏览器账户数据目录。Chrome 会在其中自动生成所需文件，后续导入操作都可复用该目录。
+
    * `profile-dir`：Chrome 配置文件夹，一般为 `Default`，或类似 `Profile 1`、`Profile 2`。
 3. **选择文件夹**：选择包含工作流 `.zip` 包的目录，点击“加载文件”。
 4. **启动浏览器并打开 URL**：程序会启动 Chrome 并（如填写了 URL）打开该地址。
